@@ -8,6 +8,21 @@ import torchvision
 import datasets
 import utils
 
+<<<<<<< HEAD
+=======
+# python ../src/encode_adni1.py --encoded_dir='/cluster/tufts/hugheslab/eharve06/encoded_ADNI1_Complete_1Yr_1.5T/ViT_B_16/seed=1001' --encoder='ViT-B/16' --numpy_dir='/cluster/tufts/hugheslab/datasets/ADNI1_Complete_1Yr_1.5T_numpy' --seed=1001
+# python ../src/encode_adni1.py --encoded_dir='/cluster/tufts/hugheslab/eharve06/encoded_ADNI1_Complete_1Yr_1.5T/ViT_B_16/seed=2001' --encoder='ViT-B/16' --numpy_dir='/cluster/tufts/hugheslab/datasets/ADNI1_Complete_1Yr_1.5T_numpy' --seed=2001
+# python ../src/encode_adni1.py --encoded_dir='/cluster/tufts/hugheslab/eharve06/encoded_ADNI1_Complete_1Yr_1.5T/ViT_B_16/seed=3001' --encoder='ViT-B/16' --numpy_dir='/cluster/tufts/hugheslab/datasets/ADNI1_Complete_1Yr_1.5T_numpy' --seed=3001
+
+# python ../src/encode_adni1.py --encoded_dir='/cluster/tufts/hugheslab/eharve06/encoded_ADNI1_Complete_1Yr_1.5T/ConvNeXt_Tiny/seed=1001' --encoder='ConvNeXt-Tiny' --numpy_dir='/cluster/tufts/hugheslab/datasets/ADNI1_Complete_1Yr_1.5T_numpy' --seed=1001
+# python ../src/encode_adni1.py --encoded_dir='/cluster/tufts/hugheslab/eharve06/encoded_ADNI1_Complete_1Yr_1.5T/ConvNeXt_Tiny/seed=2001' --encoder='ConvNeXt-Tiny' --numpy_dir='/cluster/tufts/hugheslab/datasets/ADNI1_Complete_1Yr_1.5T_numpy' --seed=2001
+# python ../src/encode_adni1.py --encoded_dir='/cluster/tufts/hugheslab/eharve06/encoded_ADNI1_Complete_1Yr_1.5T/ConvNeXt_Tiny/seed=3001' --encoder='ConvNeXt-Tiny' --numpy_dir='/cluster/tufts/hugheslab/datasets/ADNI1_Complete_1Yr_1.5T_numpy' --seed=3001
+
+# python ../src/encode_adni1.py --encoded_dir='/cluster/tufts/hugheslab/eharve06/encoded_ADNI1_Complete_1Yr_1.5T/MedSAM/seed=1001' --encoder='MedSAM' --numpy_dir='/cluster/tufts/hugheslab/datasets/ADNI1_Complete_1Yr_1.5T_numpy' --seed=1001
+# python ../src/encode_adni1.py --encoded_dir='/cluster/tufts/hugheslab/eharve06/encoded_ADNI1_Complete_1Yr_1.5T/MedSAM/seed=2001' --encoder='MedSAM' --numpy_dir='/cluster/tufts/hugheslab/datasets/ADNI1_Complete_1Yr_1.5T_numpy' --seed=2001
+# python ../src/encode_adni1.py --encoded_dir='/cluster/tufts/hugheslab/eharve06/encoded_ADNI1_Complete_1Yr_1.5T/MedSAM/seed=3001' --encoder='MedSAM' --numpy_dir='/cluster/tufts/hugheslab/datasets/ADNI1_Complete_1Yr_1.5T_numpy' --seed=3001
+
+>>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='main.py')
     parser.add_argument('--encoded_dir', help='Directory to save encoded dataset', type=str)

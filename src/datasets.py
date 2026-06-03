@@ -33,12 +33,20 @@ class MILTensorDataset(torch.utils.data.Dataset):
         x: torch.Tensor, 
         lengths: Tuple, 
         y: torch.Tensor,
+<<<<<<< HEAD
+=======
+        #lengths_y: torch.Tensor,
+>>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
     ):
         super().__init__()
         self.x = x
         self.x_split = torch.split(x, lengths)
         self.lengths = lengths
         self.y = y
+<<<<<<< HEAD
+=======
+        #self.lengths_y = lengths_y
+>>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
 
     def __len__(
         self,
@@ -50,6 +58,10 @@ class MILTensorDataset(torch.utils.data.Dataset):
         index: int,
     ) -> Tuple[torch.Tensor, int, torch.Tensor]:
         return self.x_split[index], self.lengths[index], self.y[index]
+<<<<<<< HEAD
+=======
+        #return self.x_split[index], self.lengths[index], self.y[index], self.lengths_y[index]
+>>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
 
 class ShiftedMeanMILDataset(torch.utils.data.Dataset):
     def __init__(
@@ -102,10 +114,23 @@ class ShiftedMeanMILDataset(torch.utils.data.Dataset):
     ) -> Tuple[torch.Tensor, int, torch.Tensor]:
         return self.h_split[index], self.lengths[index], self.y[index]
 
+<<<<<<< HEAD
+=======
+    def p_h_given_u_y1(
+        self,
+        index: int,
+    ) -> torch.Tensor:
+        h_ik = self.h_split[index][:, 0:self.k]
+        s_i = self.lengths[index]
+        p_h_given_u_y1 = torch.stack([torch.stack([torch.stack([utils.normal_pdf(h_ik[j, k], self.mu + self.delta) if j >= u and j < (u + self.r) else utils.normal_pdf(h_ik[j, k]) for k in range(self.k)]) for j in range(s_i)]) for u in range(s_i - self.r + 1)])
+        return torch.prod(torch.prod(p_h_given_u_y1, dim=-1), dim=-1)
+    
+>>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
     def p_y1_given_h(
         self, 
         index: int,
     ) -> torch.Tensor:
+<<<<<<< HEAD
         h = self.h_split[index][:, 0:self.k]
         s_i = self.lengths[index]
         p_h_given_y0 = torch.prod(torch.stack([utils.normal_pdf(h[j]) for j in range(s_i)])) * (1.0 - self.p_y1)
@@ -114,3 +139,25 @@ class ShiftedMeanMILDataset(torch.utils.data.Dataset):
         p_h_given_y1 = torch.sum(torch.prod(torch.prod(p_h_given_u_y1, dim=-1), dim=-1) * p_u, dim=-1) * self.p_y1
         p_y1_given_h = p_h_given_y1 / (p_h_given_y0 + p_h_given_y1)
         return p_y1_given_h
+=======
+        h_ik = self.h_split[index][:, 0:self.k]
+        s_i = self.lengths[index]
+        p_h_given_y0 = torch.prod(torch.stack([utils.normal_pdf(h_ik[j]) for j in range(s_i)])) * (1.0 - self.p_y1)
+        p_u = (1 / (s_i - self.r + 1)) * torch.ones(size=(s_i - self.r + 1,))
+        p_h_given_y1 = torch.sum(self.p_h_given_u_y1(index) * p_u, dim=-1) * self.p_y1
+        p_y1_given_h = p_h_given_y1 / (p_h_given_y0 + p_h_given_y1)
+        return p_y1_given_h
+
+    def p_y_j1_given_h(
+        self,
+        index: int,
+    ) -> torch.Tensor:
+        s_i = self.lengths[index]
+        p_h_given_u_y1 = self.p_h_given_u_y1(index)
+        p_u_given_h_y1 = p_h_given_u_y1 / p_h_given_u_y1.sum()
+        scores = torch.zeros(s_i)
+        for u in range(s_i - self.r + 1):
+            scores[u:u + self.r] += p_u_given_h_y1[u]
+        return scores    
+    
+>>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df

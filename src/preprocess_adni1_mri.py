@@ -20,6 +20,10 @@ def get_adni1_nifti_paths(row, root):
     assert len(paths) == 1
     return paths
 
+<<<<<<< HEAD
+=======
+# python ../src/preprocess_adni1_mri.py --csv_filename='ADNI1_Complete_1Yr_1.5T.csv' --nifti_dir='/cluster/tufts/hugheslab/datasets/ADNI1_Complete_1Yr_1.5T' --numpy_dir='/cluster/tufts/hugheslab/datasets/ADNI1_Complete_1Yr_1.5T_numpy' --start=0 --stop=2294
+>>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description='main.py')
     parser.add_argument('--csv_filename', help='.csv filename', type=str)

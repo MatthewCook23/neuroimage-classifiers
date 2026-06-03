@@ -8,6 +8,10 @@ import ants
 # Importing our custom module(s)
 import mri
 
+<<<<<<< HEAD
+=======
+# python ../src/preprocess_oasis-3_mri.py --condition='AND' --nifti_dir='/cluster/tufts/hugheslab/datasets/OASIS-3_MRI' --numpy_dir='/cluster/tufts/hugheslab/datasets/OASIS-3_MRI_numpy' --scan_types 'T1w' 'T2w' --start=0 --stop=1620
+>>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="main.py")
     parser.add_argument("--condition", default="ALL", help="TODO")
