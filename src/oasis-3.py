@@ -1,9 +1,6 @@
 import argparse
 import os
-<<<<<<< HEAD
-=======
 import time
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
 import pandas as pd
 import torch
 # Importing our custom module(s)
@@ -16,10 +13,7 @@ if __name__=="__main__":
     parser = argparse.ArgumentParser(description="oasis-3.py")
     parser.add_argument("--alpha", default=0.0, help="TODO (default: 0.0)", type=float)
     parser.add_argument("--batch_size", default=64, help="Batch size (default: 64)", type=int)
-<<<<<<< HEAD
-=======
     parser.add_argument("--beta", default=1.0, help="TODO (default: 1.0)", type=float)
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
     parser.add_argument("--criterion", default="ERM", help="TODO (default: \"ERM\")", type=str)
     parser.add_argument("--dataset_dir", default="", help="Directory to dataset (default: \"\")", type=str)
     parser.add_argument("--embedding_level", action="store_true", default=False, help="Whether or not to use the embedding-level approach (default: False)")
@@ -38,21 +32,16 @@ if __name__=="__main__":
     
     os.makedirs(args.experiments_dir, exist_ok=True)
     
-    train_data = torch.load(f"{args.dataset_dir}/train.pth", map_location=torch.device("cpu"), weights_only=False)
-    val_data = torch.load(f"{args.dataset_dir}/val.pth", map_location=torch.device("cpu"), weights_only=False)
-    test_data = torch.load(f"{args.dataset_dir}/test.pth", map_location=torch.device("cpu"), weights_only=False)
+    train_data = torch.load(f"{args.dataset_dir}/train.pt", map_location=torch.device("cpu"), weights_only=False)
+    val_data = torch.load(f"{args.dataset_dir}/val.pt", map_location=torch.device("cpu"), weights_only=False)
+    test_data = torch.load(f"{args.dataset_dir}/test.pt", map_location=torch.device("cpu"), weights_only=False)
     
     train_dataset = datasets.MILTensorDataset(train_data["X"], train_data["lengths"], train_data["y"])
-<<<<<<< HEAD
-    val_dataset = datasets.MILTensorDataset(val_data["X"], val_data["lengths"], val_data["y"])
-    test_dataset = datasets.MILTensorDataset(test_data["X"], test_data["lengths"], test_data["y"])
-=======
     #train_dataset = datasets.MILTensorDataset(train_data["X"], train_data["lengths"], train_data["y"], train_data["lengths_y"])
     val_dataset = datasets.MILTensorDataset(val_data["X"], val_data["lengths"], val_data["y"])
     #val_dataset = datasets.MILTensorDataset(val_data["X"], val_data["lengths"], val_data["y"], val_data["lengths_y"])
     test_dataset = datasets.MILTensorDataset(test_data["X"], test_data["lengths"], test_data["y"])
     #test_dataset = datasets.MILTensorDataset(test_data["X"], test_data["lengths"], test_data["y"], test_data["lengths_y"])
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
     
     shuffled_train_loader = torch.utils.data.DataLoader(train_dataset, batch_size=args.batch_size, shuffle=True, collate_fn=utils.collate_fn, drop_last=True)
     train_loader = torch.utils.data.DataLoader(train_dataset, batch_size=args.batch_size, collate_fn=utils.collate_fn)
@@ -68,37 +57,23 @@ if __name__=="__main__":
     print(device)
     model.to(device)
     
-<<<<<<< HEAD
-    assert args.criterion in ["ERM", "L1", "L2"]
-=======
     assert args.criterion in ["ERM", "L1", "L2", "GuidedL1"]
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
     if args.criterion == "ERM":
         criterion = losses.ERMLoss(criterion=torch.nn.BCEWithLogitsLoss())
     elif args.criterion == "L1":
         criterion = losses.L1Loss(alpha=args.alpha, criterion=torch.nn.BCEWithLogitsLoss())
     elif args.criterion == "L2":
         criterion = losses.L2Loss(alpha=args.alpha, criterion=torch.nn.BCEWithLogitsLoss())
-<<<<<<< HEAD
-    
-    optimizer = torch.optim.SGD(model.parameters(), lr=args.lr, weight_decay=args.weight_decay, momentum=0.9)
-    
-    columns = ["epoch", "test_auroc", "test_auprc", "test_bal_acc", "test_loss", "test_nll", "train_auroc", "train_auprc", "train_bal_acc", "train_loss", "train_nll", "val_auroc", "val_auprc", "val_bal_acc", "val_loss", "val_nll"]
-=======
     elif args.criterion == "GuidedL1":
         criterion = losses.GuidedAttentionL1Loss(alpha=args.alpha, beta=args.beta, criterion=torch.nn.BCEWithLogitsLoss())
     
     optimizer = torch.optim.SGD(model.parameters(), lr=args.lr, weight_decay=args.weight_decay, momentum=0.9)
     
     columns = ["epoch", "test_auroc", "test_auprc", "test_bal_acc", "test_loss", "test_nll", "train_auroc", "train_auprc", "train_bal_acc", "train_loss", "train_nll", "train_sec/epoch", "val_auroc", "val_auprc", "val_bal_acc", "val_loss", "val_nll"]
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
     model_history_df = pd.DataFrame(columns=columns)
 
     for epoch in range(args.epochs):
         
-<<<<<<< HEAD
-        shuffled_train_metrics = utils.train_one_epoch(model, criterion, optimizer, shuffled_train_loader)
-=======
         if torch.cuda.is_available():
             torch.cuda.synchronize()
         epoch_start_time = time.time()
@@ -109,17 +84,12 @@ if __name__=="__main__":
             torch.cuda.synchronize()
         epoch_end_time = time.time()        
         
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
         #train_metrics = utils.evaluate(model, criterion, train_loader)
         train_metrics = shuffled_train_metrics
         val_metrics = utils.evaluate(model, criterion, val_loader)
         test_metrics = utils.evaluate(model, criterion, test_loader)
         
-<<<<<<< HEAD
-        row = [epoch, test_metrics["auroc"], test_metrics["auprc"], test_metrics["bal_acc"], test_metrics["loss"], test_metrics["nll"], train_metrics["auroc"], train_metrics["auprc"], train_metrics["bal_acc"], train_metrics["loss"], train_metrics["nll"], val_metrics["auroc"], val_metrics["auprc"], val_metrics["bal_acc"], val_metrics["loss"], val_metrics["nll"]]
-=======
         row = [epoch, test_metrics["auroc"], test_metrics["auprc"], test_metrics["bal_acc"], test_metrics["loss"], test_metrics["nll"], train_metrics["auroc"], train_metrics["auprc"], train_metrics["bal_acc"], train_metrics["loss"], train_metrics["nll"], epoch_end_time - epoch_start_time, val_metrics["auroc"], val_metrics["auprc"], val_metrics["bal_acc"], val_metrics["loss"], val_metrics["nll"]]
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
         model_history_df.loc[epoch] = row
         print(model_history_df.iloc[epoch])
         

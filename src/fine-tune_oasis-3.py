@@ -1,9 +1,6 @@
 import argparse
 import os
-<<<<<<< HEAD
-=======
 import time
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
 import types
 import numpy as np
 import pandas as pd
@@ -92,19 +89,12 @@ if __name__ == '__main__':
     assert args.model in ["ViT-B/16", "OnTheDesign", "3D ResNet-18"]
     if args.model == "ViT-B/16":
         encoder = torchvision.models.vit_b_16(weights=torchvision.models.ViT_B_16_Weights.DEFAULT)
-<<<<<<< HEAD
-        encoder.conv_proj.weight.data = encoder.conv_proj.weight.data.sum(dim=1, keepdim=True).repeat(1, args.num_channels, 1, 1)
-        encoder.conv_proj.in_channels = args.num_channels
-        encoder.heads = torch.nn.Identity()
-        model = models.PoolClf(in_features=768, out_features=1, encoder=encoder, pooling=args.pooling, neighbors=args.neighbors)
-=======
         encoder.conv_proj.weight.data = encoder.conv_proj.weight.data.sum(dim=1, keepdim=True).repeat(1, 1, 1, 1)
         encoder.conv_proj.in_channels = 1
         encoder.heads = torch.nn.Identity()
         encoder.original_forward = encoder.forward
         encoder.forward = types.MethodType(utils.multiple_modalities_forward, encoder)
         model = models.PoolClf(in_features=1536, out_features=1, encoder=encoder, pooling=args.pooling, neighbors=args.neighbors)
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
     elif args.model == "OnTheDesign":
         model = models.OnTheDesign(num_channels=args.num_channels, num_classes=1)
         model.original_forward = model.forward
@@ -132,13 +122,6 @@ if __name__ == '__main__':
     
     optimizer = torch.optim.SGD(model.parameters(), lr=args.lr, weight_decay=args.weight_decay, momentum=0.9)
     
-<<<<<<< HEAD
-    columns = ['epoch', 'test_auroc', 'test_auprc', 'test_bal_acc', 'test_loss', 'test_nll', 'train_auroc', 'train_auprc', 'train_bal_acc', 'train_loss', 'train_nll', 'val_auroc', 'val_auprc', 'val_bal_acc', 'val_loss', 'val_nll']
-    model_history_df = pd.DataFrame(columns=columns)
-
-    for epoch in range(args.epochs):
-        shuffled_train_metrics = utils.train_one_epoch(model, criterion, optimizer, shuffled_train_dataloader)
-=======
     columns = ["epoch", "test_auroc", "test_auprc", "test_bal_acc", "test_loss", "test_nll", "train_auroc", "train_auprc", "train_bal_acc", "train_loss", "train_nll", "train_sec/epoch", "val_auroc", "val_auprc", "val_bal_acc", "val_loss", "val_nll"]
     model_history_df = pd.DataFrame(columns=columns)
 
@@ -154,17 +137,12 @@ if __name__ == '__main__':
             torch.cuda.synchronize()
         epoch_end_time = time.time()        
 
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
         #train_metrics = utils.evaluate(model, criterion, train_dataloader)
         train_metrics = shuffled_train_metrics
         val_metrics = utils.evaluate(model, criterion, val_dataloader)
         test_metrics = utils.evaluate(model, criterion, test_dataloader)
         
-<<<<<<< HEAD
-        row = [epoch, test_metrics['auroc'], test_metrics['auprc'], test_metrics['bal_acc'], test_metrics['loss'], test_metrics['nll'], train_metrics['auroc'], train_metrics['auprc'], train_metrics['bal_acc'], train_metrics['loss'], train_metrics['nll'], val_metrics['auroc'], val_metrics['auprc'], val_metrics['bal_acc'], val_metrics['loss'], val_metrics['nll']]
-=======
         row = [epoch, test_metrics["auroc"], test_metrics["auprc"], test_metrics["bal_acc"], test_metrics["loss"], test_metrics["nll"], train_metrics["auroc"], train_metrics["auprc"], train_metrics["bal_acc"], train_metrics["loss"], train_metrics["nll"], epoch_end_time - epoch_start_time, val_metrics["auroc"], val_metrics["auprc"], val_metrics["bal_acc"], val_metrics["loss"], val_metrics["nll"]]
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
         model_history_df.loc[epoch] = row
         print(model_history_df.iloc[epoch])
         

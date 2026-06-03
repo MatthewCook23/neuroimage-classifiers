@@ -2,10 +2,6 @@ import torch
 # Importing our custom module(s)
 import layers
 
-<<<<<<< HEAD
-class ClfPool(torch.nn.Module):
-    def __init__(self, in_features, out_features, encoder=None, pooling='Max', neighbors=1):
-=======
 class InstanceLevelClassifier(torch.nn.Module):
     def __init__(self, in_features, out_features, kernel_size):
         super().__init__()
@@ -24,22 +20,11 @@ class InstanceLevelClassifier(torch.nn.Module):
 
 class ClfPool(torch.nn.Module):
     def __init__(self, in_features, out_features, encoder=None, pooling="Max", neighbors=1):
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
         super().__init__()
 
         self.encoder = encoder
         self.clf = torch.nn.Linear(in_features=in_features, out_features=out_features, bias=True)
 
-<<<<<<< HEAD
-        assert pooling in ['Max', 'Mean', 'ABMIL', 'SmAP']
-        if pooling == 'Max':
-            self.pool = layers.Max()
-        elif pooling == 'Mean':
-            self.pool = layers.Mean()
-        elif pooling == 'ABMIL':
-            self.pool = layers.ABMIL(in_features=out_features)
-        elif pooling == 'SmAP':
-=======
         assert pooling in ["Max", "Mean", "ABMIL", "SmAP"]
         if pooling == "Max":
             self.pool = layers.Max()
@@ -48,43 +33,21 @@ class ClfPool(torch.nn.Module):
         elif pooling == "ABMIL":
             self.pool = layers.ABMIL(in_features=out_features)
         elif pooling == "SmAP":
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
             self.pool = layers.SmAP(in_features=out_features, neighbors=neighbors)
 
     def forward(self, x, lengths):
         if self.encoder is not None:
-<<<<<<< HEAD
-            x = self.encoder(x)
-=======
             x = self.encoder(x, lengths)
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
         out = self.clf(x)                                
         out, attn_weights = self.pool(out, lengths)
         return out, attn_weights
     
 class PoolClf(torch.nn.Module):
-<<<<<<< HEAD
-    def __init__(self, in_features, out_features, encoder=None, pooling='Max', num_heads=8, neighbors=1):
-=======
     def __init__(self, in_features, out_features, encoder=None, pooling="Max", num_heads=8, neighbors=1):
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
         super().__init__()
         
         self.encoder = encoder
 
-<<<<<<< HEAD
-        assert pooling in ['Max', 'Mean', 'ABMIL', 'TransMIL', 'SmAP']
-        if pooling == 'Max':
-            self.pool = layers.Max()
-        elif pooling == 'Mean':
-            self.pool = layers.Mean()
-        elif pooling == 'ABMIL':
-            self.pool = layers.ABMIL(in_features=in_features)
-        elif pooling == 'TransMIL':
-            self.pool = layers.TransMIL(in_features=in_features, num_heads=num_heads)
-        elif pooling == 'SmAP':
-            self.pool = layers.SmAP(in_features=in_features, neighbors=neighbors)
-=======
         assert pooling in ["Max", "Mean", "ABMIL", "TransMIL", "SmAP", "SmTAP"]
         if pooling == "Max":
             self.pool = layers.Max()
@@ -98,17 +61,12 @@ class PoolClf(torch.nn.Module):
             self.pool = layers.SmAP(in_features=in_features, neighbors=neighbors)
         elif pooling == "SmTAP":
             self.pool = layers.SmTAP(in_features=in_features, neighbors=neighbors)
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
             
         self.clf = torch.nn.Linear(in_features=in_features, out_features=out_features, bias=True)
 
     def forward(self, x, lengths):
         if self.encoder is not None:
-<<<<<<< HEAD
-            x = self.encoder(x)
-=======
             x = self.encoder(x, lengths)
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
         out, attn_weights = self.pool(x, lengths)
         out = self.clf(out)
         return out, attn_weights

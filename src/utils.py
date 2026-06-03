@@ -7,11 +7,7 @@ def inv_sigmoid(x):
     return torch.log(x / (1 - x))
 
 def normal_pdf(x, mu=0.0, sigma=1.0):
-<<<<<<< HEAD
-    norm_const = 1 / math.sqrt(2.0 * math.pi * sigma**2)
-=======
     norm_const = 1 / torch.sqrt(torch.tensor(2.0 * torch.pi, device=x.device, dtype=x.dtype) * sigma ** 2)
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
     exp_quad_term = torch.exp(-0.5 * ((x - mu) / sigma) ** 2)
     return norm_const * exp_quad_term
 
@@ -34,11 +30,6 @@ def pad_image(image):
 
 def collate_fn(batch):
     images, lengths, labels = zip(*batch)
-<<<<<<< HEAD
-    images = torch.cat(images)
-    labels = torch.stack(labels)
-    return images, lengths, labels
-=======
     #images, lengths, labels, lengths_labels = zip(*batch)
     images = torch.cat(images)
     labels = torch.stack(labels)
@@ -50,7 +41,6 @@ def instance_level_collate_fn(batch):
     images = torch.cat(images)
     labels = torch.cat(labels)
     return images, lengths, labels
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
 
 def forward_with_lengths(self, x, lengths):
     x_split = torch.split(x, lengths)
@@ -59,15 +49,12 @@ def forward_with_lengths(self, x, lengths):
     else:
         out = torch.cat([self.original_forward(x_i.permute(1, 0, 2, 3).unsqueeze(0)) for x_i in x_split])
     return out, None
-<<<<<<< HEAD
-=======
 
 def multiple_modalities_forward(self, x, lengths):
     stacked_x_split = torch.stack(torch.split(x, lengths))
     B, S, C, W, H = stacked_x_split.shape
     out = self.original_forward(stacked_x_split.reshape(B * S * C, W, H).unsqueeze(dim=1))
     return out.reshape(B * S, -1)
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
     
 def encode_image(model, image):
     
@@ -95,10 +82,7 @@ def train_one_epoch(model, criterion, optimizer, dataloader, lr_scheduler=None):
     metrics = {'auroc': 0.0, 'auprc': 0.0, 'bal_acc': 0.0, 'labels': [], 'logits': [], 'loss': 0.0, 'nll': 0.0}
 
     for images, lengths, labels in dataloader:
-<<<<<<< HEAD
-=======
     #for images, lengths, labels, lengths_labels in dataloader:
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
                 
         batch_size = len(lengths)
 
@@ -110,12 +94,8 @@ def train_one_epoch(model, criterion, optimizer, dataloader, lr_scheduler=None):
 
         params = torch.nn.utils.parameters_to_vector(model.parameters())
         logits, attn_weights = model(images, lengths)
-<<<<<<< HEAD
-        losses = criterion(logits, labels, attn_weights=attn_weights, lengths=lengths, params=params, N=len(dataloader.dataset))
-=======
         losses = criterion(logits, labels, attn_weights=attn_weights, lengths=lengths, params=params, n=len(dataloader.dataset))
         #losses = criterion(logits, labels, attn_weights=attn_weights, lengths=lengths, lengths_labels=lengths_labels, params=params, n=len(dataloader.dataset))
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
         losses['loss'].backward()
 
         for group in optimizer.param_groups:
@@ -156,10 +136,7 @@ def evaluate(model, criterion, dataloader):
 
     with torch.no_grad():
         for images, lengths, labels in dataloader:
-<<<<<<< HEAD
-=======
         #for images, lengths, labels, lengths_labels in dataloader:
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
             
             batch_size = len(lengths)
 
@@ -168,12 +145,8 @@ def evaluate(model, criterion, dataloader):
 
             params = torch.nn.utils.parameters_to_vector(model.parameters())
             logits, attn_weights = model(images, lengths)
-<<<<<<< HEAD
-            losses = criterion(logits, labels, attn_weights=attn_weights, lengths=lengths, params=params, N=len(dataloader.dataset))
-=======
             losses = criterion(logits, labels, attn_weights=attn_weights, lengths=lengths, params=params, n=len(dataloader.dataset))
             #losses = criterion(logits, labels, attn_weights=attn_weights, lengths=lengths, lengths_labels=lengths_labels, params=params, n=len(dataloader.dataset))
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
 
             metrics['loss'] += (batch_size / dataset_size) * losses['loss'].item()
             metrics['nll'] += (batch_size / dataset_size) * losses['nll'].item()

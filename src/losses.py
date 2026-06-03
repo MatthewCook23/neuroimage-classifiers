@@ -1,9 +1,5 @@
 import copy
-<<<<<<< HEAD
-# PyTorch
-=======
 import matplotlib.pyplot as plt
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
 import torch
 # Importing our custom module(s)
 import utils
@@ -48,8 +44,6 @@ class L2Loss(torch.nn.Module):
         penalty = (self.alpha/2) * (params**2).sum()
         
         return {'loss': nll + penalty, 'nll': nll}
-<<<<<<< HEAD
-=======
 
 class GuidedAttentionL1Loss(torch.nn.Module):
     def __init__(self, alpha, beta, criterion=torch.nn.CrossEntropyLoss(), eps=1e-6):
@@ -110,4 +104,3 @@ class GuidedAttentionL1Loss(torch.nn.Module):
                 
         return {'loss': nll + penalty + attn_weights_penalty, 'nll': nll}
         
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df

@@ -16,38 +16,6 @@ class Squeeze(torch.nn.Module):
     def forward(self, x):
         return x.squeeze() if self.dim is None else x.squeeze(self.dim)
 
-<<<<<<< HEAD
-# python ../src/encode_oasis-3.py --encoded_dir='/cluster/tufts/hugheslab/eharve06/encoded_OASIS-3_CT/ViT_B_16/seed=1001' --encoder='ViT-B/16' --numpy_dir='/cluster/tufts/hugheslab/datasets/OASIS-3_CT_numpy' --seed=1001
-# python ../src/encode_oasis-3.py --encoded_dir='/cluster/tufts/hugheslab/eharve06/encoded_OASIS-3_CT/ViT_B_16/seed=2001' --encoder='ViT-B/16' --numpy_dir='/cluster/tufts/hugheslab/datasets/OASIS-3_CT_numpy' --seed=2001
-# python ../src/encode_oasis-3.py --encoded_dir='/cluster/tufts/hugheslab/eharve06/encoded_OASIS-3_CT/ViT_B_16/seed=3001' --encoder='ViT-B/16' --numpy_dir='/cluster/tufts/hugheslab/datasets/OASIS-3_CT_numpy' --seed=3001
-
-# python ../src/encode_oasis-3.py --encoded_dir='/cluster/tufts/hugheslab/eharve06/encoded_OASIS-3_MRI/ViT_B_16/seed=1001' --encoder='ViT-B/16' --numpy_dir='/cluster/tufts/hugheslab/datasets/OASIS-3_MRI_numpy' --seed=1001
-# python ../src/encode_oasis-3.py --encoded_dir='/cluster/tufts/hugheslab/eharve06/encoded_OASIS-3_MRI/ViT_B_16/seed=2001' --encoder='ViT-B/16' --numpy_dir='/cluster/tufts/hugheslab/datasets/OASIS-3_MRI_numpy' --seed=2001
-# python ../src/encode_oasis-3.py --encoded_dir='/cluster/tufts/hugheslab/eharve06/encoded_OASIS-3_MRI/ViT_B_16/seed=3001' --encoder='ViT-B/16' --numpy_dir='/cluster/tufts/hugheslab/datasets/OASIS-3_MRI_numpy' --seed=3001
-
-# python ../src/encode_oasis-3.py --encoded_dir='/cluster/tufts/hugheslab/eharve06/encoded_OASIS-3_CT/ConvNeXt_Tiny/seed=1001' --encoder='ConvNeXt-Tiny' --numpy_dir='/cluster/tufts/hugheslab/datasets/OASIS-3_CT_numpy' --seed=1001
-# python ../src/encode_oasis-3.py --encoded_dir='/cluster/tufts/hugheslab/eharve06/encoded_OASIS-3_CT/ConvNeXt_Tiny/seed=2001' --encoder='ConvNeXt-Tiny' --numpy_dir='/cluster/tufts/hugheslab/datasets/OASIS-3_CT_numpy' --seed=2001
-# python ../src/encode_oasis-3.py --encoded_dir='/cluster/tufts/hugheslab/eharve06/encoded_OASIS-3_CT/ConvNeXt_Tiny/seed=3001' --encoder='ConvNeXt-Tiny' --numpy_dir='/cluster/tufts/hugheslab/datasets/OASIS-3_CT_numpy' --seed=3001
-
-# python ../src/encode_oasis-3.py --encoded_dir='/cluster/tufts/hugheslab/eharve06/encoded_OASIS-3_MRI/ConvNeXt_Tiny/seed=1001' --encoder='ConvNeXt-Tiny' --numpy_dir='/cluster/tufts/hugheslab/datasets/OASIS-3_MRI_numpy' --seed=1001
-# python ../src/encode_oasis-3.py --encoded_dir='/cluster/tufts/hugheslab/eharve06/encoded_OASIS-3_MRI/ConvNeXt_Tiny/seed=2001' --encoder='ConvNeXt-Tiny' --numpy_dir='/cluster/tufts/hugheslab/datasets/OASIS-3_MRI_numpy' --seed=2001
-# python ../src/encode_oasis-3.py --encoded_dir='/cluster/tufts/hugheslab/eharve06/encoded_OASIS-3_MRI/ConvNeXt_Tiny/seed=3001' --encoder='ConvNeXt-Tiny' --numpy_dir='/cluster/tufts/hugheslab/datasets/OASIS-3_MRI_numpy' --seed=3001
-
-# python ../src/encode_oasis-3.py --encoded_dir='/cluster/tufts/hugheslab/eharve06/encoded_OASIS-3_CT/MedSAM/seed=1001' --encoder='MedSAM' --numpy_dir='/cluster/tufts/hugheslab/datasets/OASIS-3_CT_numpy' --seed=1001
-# python ../src/encode_oasis-3.py --encoded_dir='/cluster/tufts/hugheslab/eharve06/encoded_OASIS-3_CT/MedSAM/seed=2001' --encoder='MedSAM' --numpy_dir='/cluster/tufts/hugheslab/datasets/OASIS-3_CT_numpy' --seed=2001
-# python ../src/encode_oasis-3.py --encoded_dir='/cluster/tufts/hugheslab/eharve06/encoded_OASIS-3_CT/MedSAM/seed=3001' --encoder='MedSAM' --numpy_dir='/cluster/tufts/hugheslab/datasets/OASIS-3_CT_numpy' --seed=3001
-
-# python ../src/encode_oasis-3.py --encoded_dir='/cluster/tufts/hugheslab/eharve06/encoded_OASIS-3_MRI/MedSAM/seed=1001' --encoder='MedSAM' --numpy_dir='/cluster/tufts/hugheslab/datasets/OASIS-3_MRI_numpy' --seed=1001
-# python ../src/encode_oasis-3.py --encoded_dir='/cluster/tufts/hugheslab/eharve06/encoded_OASIS-3_MRI/MedSAM/seed=2001' --encoder='MedSAM' --numpy_dir='/cluster/tufts/hugheslab/datasets/OASIS-3_MRI_numpy' --seed=2001
-# python ../src/encode_oasis-3.py --encoded_dir='/cluster/tufts/hugheslab/eharve06/encoded_OASIS-3_MRI/MedSAM/seed=3001' --encoder='MedSAM' --numpy_dir='/cluster/tufts/hugheslab/datasets/OASIS-3_MRI_numpy' --seed=3001
-
-if __name__ == '__main__':
-    parser = argparse.ArgumentParser(description='main.py')
-    parser.add_argument('--encoded_dir', help='Directory to save encoded dataset', type=str)
-    parser.add_argument('--encoder', help='Encoder pre-trained on ImageNet', type=str)
-    parser.add_argument('--numpy_dir', help='Directory to numpy dataset', type=str)
-    parser.add_argument('--seed', default=42, help='Random seed (default: 42)', type=int)
-=======
 # python ../src/encode_oasis-3.py --encoded_dir="/cluster/tufts/hugheslab/eharve06/encoded_OASIS-3_CT/ViT_B_16/seed=1001" --encoder="ViT-B/16" --numpy_dir="/cluster/tufts/hugheslab/datasets/OASIS-3_CT_numpy" --seed=1001
 # python ../src/encode_oasis-3.py --encoded_dir="/cluster/tufts/hugheslab/eharve06/encoded_OASIS-3_CT/ViT_B_16/seed=2001" --encoder="ViT-B/16" --numpy_dir="/cluster/tufts/hugheslab/datasets/OASIS-3_CT_numpy" --seed=2001
 # python ../src/encode_oasis-3.py --encoded_dir="/cluster/tufts/hugheslab/eharve06/encoded_OASIS-3_CT/ViT_B_16/seed=3001" --encoder="ViT-B/16" --numpy_dir="/cluster/tufts/hugheslab/datasets/OASIS-3_CT_numpy" --seed=3001
@@ -78,23 +46,10 @@ if __name__ == "__main__":
     parser.add_argument("--encoder", help="Encoder pre-trained on ImageNet", type=str)
     parser.add_argument("--numpy_dir", help="Directory to numpy dataset", type=str)
     parser.add_argument("--seed", default=42, help="Random seed (default: 42)", type=int)
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
     args = parser.parse_args()
     
     os.makedirs(args.encoded_dir, exist_ok=True)
 
-<<<<<<< HEAD
-    labels_df = pd.read_csv(f'{args.numpy_dir}/labels.csv')
-
-    grouped_df = labels_df.groupby('Subject')['Alzheimer\'s'].agg(lambda x: x.mode()[0]).reset_index()
-    ids, id_labels = grouped_df['Subject'], grouped_df['Alzheimer\'s']
-    train_and_val_ids, test_ids, train_and_val_id_labels, test_id_labels = train_test_split(ids, id_labels, test_size=1/6, random_state=args.seed, stratify=id_labels)
-    train_ids, val_ids = train_test_split(train_and_val_ids, test_size=1/5, random_state=args.seed, stratify=train_and_val_id_labels)
-    
-    train_df = labels_df[labels_df['Subject'].isin(train_ids)]
-    val_df = labels_df[labels_df['Subject'].isin(val_ids)]
-    test_df = labels_df[labels_df['Subject'].isin(test_ids)]
-=======
     labels_df = pd.read_csv(f"{args.numpy_dir}/labels.csv")
 
     grouped_df = labels_df.groupby("Subject")["Alzheimer\"s"].agg(lambda x: x.mode()[0]).reset_index()
@@ -105,7 +60,6 @@ if __name__ == "__main__":
     train_df = labels_df[labels_df["Subject"].isin(train_ids)]
     val_df = labels_df[labels_df["Subject"].isin(val_ids)]
     test_df = labels_df[labels_df["Subject"].isin(test_ids)]
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
     
     # TODO: Make resize size an argument
     transform = torchvision.transforms.Compose([
@@ -116,11 +70,7 @@ if __name__ == "__main__":
         lambda image: torch.rot90(image, k=1, dims=[-2, -1]),
     ])
 
-<<<<<<< HEAD
-    train_dataset = datasets.MILPathDataset(train_df.path.values, torch.tensor(train_df[['Alzheimer\'s']].values, dtype=torch.float32), transform)
-=======
     train_dataset = datasets.MILPathDataset(train_df.path.values, torch.tensor(train_df[["Alzheimer\"s"]].values, dtype=torch.float32), transform)
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
     
     means, stds = [], []
 
@@ -140,49 +90,28 @@ if __name__ == "__main__":
         lambda image: (image - mean.view(1, -1, 1, 1)) / std.view(1, -1, 1, 1),
     ])
 
-<<<<<<< HEAD
-    train_dataset = datasets.MILPathDataset(train_df.path.values, torch.tensor(train_df[['Alzheimer\'s']].values, dtype=torch.float32), transform)
-    val_dataset = datasets.MILPathDataset(val_df.path.values, torch.tensor(val_df[['Alzheimer\'s']].values, dtype=torch.float32), transform)
-    test_dataset = datasets.MILPathDataset(test_df.path.values, torch.tensor(test_df[['Alzheimer\'s']].values, dtype=torch.float32), transform)
-    
-    assert args.encoder in ['ViT-B/16', 'ConvNeXt-Tiny', 'MedSAM']
-    if args.encoder == 'ViT-B/16':
-=======
     train_dataset = datasets.MILPathDataset(train_df.path.values, torch.tensor(train_df[["Alzheimer\"s"]].values, dtype=torch.float32), transform)
     val_dataset = datasets.MILPathDataset(val_df.path.values, torch.tensor(val_df[["Alzheimer\"s"]].values, dtype=torch.float32), transform)
     test_dataset = datasets.MILPathDataset(test_df.path.values, torch.tensor(test_df[["Alzheimer\"s"]].values, dtype=torch.float32), transform)
     
     assert args.encoder in ["ViT-B/16", "ConvNeXt-Tiny", "MedSAM"]
     if args.encoder == "ViT-B/16":
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
         weights = torchvision.models.ViT_B_16_Weights.DEFAULT
         model = torchvision.models.vit_b_16(weights=torchvision.models.ViT_B_16_Weights(weights))
         model.conv_proj.weight.data = model.conv_proj.weight.data.sum(dim=1, keepdim=True)
         model.conv_proj.in_channels = 1
         model.heads = torch.nn.Identity()
-<<<<<<< HEAD
-    elif args.encoder == 'ConvNeXt-Tiny':
-=======
     elif args.encoder == "ConvNeXt-Tiny":
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
         weights = torchvision.models.ConvNeXt_Tiny_Weights.IMAGENET1K_V1
         model = torchvision.models.convnext_tiny(weights=torchvision.models.ConvNeXt_Tiny_Weights(weights))
         model.features[0][0].weight.data = model.features[0][0].weight.data.sum(dim=1, keepdim=True)
         model.features[0][0].in_channels = 1
         model.classifier[2] = torch.nn.Identity()
-<<<<<<< HEAD
-    elif args.encoder == 'MedSAM':
-        from segment_anything import sam_model_registry
-        checkpoint_path = '/cluster/tufts/hugheslab/eharve06/pooling/models/medsam_vit_b.pth'
-        checkpoint = torch.load(checkpoint_path, map_location=torch.device('cpu'), weights_only=False)
-        medsam = sam_model_registry['vit_b']()
-=======
     elif args.encoder == "MedSAM":
         from segment_anything import sam_model_registry
         checkpoint_path = "/cluster/tufts/hugheslab/eharve06/pooling/models/medsam_vit_b.pth"
         checkpoint = torch.load(checkpoint_path, map_location=torch.device("cpu"), weights_only=False)
         medsam = sam_model_registry["vit_b"]()
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
         medsam.load_state_dict(checkpoint)
         model = medsam.image_encoder
         model.patch_embed.proj.weight.data = model.patch_embed.proj.weight.data.sum(dim=1, keepdim=True)
@@ -196,11 +125,7 @@ if __name__ == "__main__":
             Squeeze(dim=(2, 3)),
         )
         
-<<<<<<< HEAD
-    device = torch.device('cuda:0' if torch.cuda.is_available() else 'cpu')
-=======
     device = torch.device("cuda:0" if torch.cuda.is_available() else "cpu")
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
     print(device)
     model.to(device)
     
@@ -219,27 +144,16 @@ if __name__ == "__main__":
             ], dim=0)
             for c in range(image.shape[1])
         ], dim=-1)
-<<<<<<< HEAD
-        print(embeddings.shape)
-=======
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
 
         X.append(embeddings)
         lengths.append(length)
         y.append(label)
         
     torch.save({
-<<<<<<< HEAD
-        'X': torch.cat(X),
-        'lengths': tuple(lengths),
-        'y': torch.stack(y),
-    }, f'{args.encoded_dir}/train.pth')
-=======
         "X": torch.cat(X),
         "lengths": tuple(lengths),
         "y": torch.stack(y),
     }, f"{args.encoded_dir}/train.pth")
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
         
     X, lengths, y = [], [], []
     
@@ -262,17 +176,10 @@ if __name__ == "__main__":
         y.append(label)
         
     torch.save({
-<<<<<<< HEAD
-        'X': torch.cat(X),
-        'lengths': tuple(lengths),
-        'y': torch.stack(y),
-    }, f'{args.encoded_dir}/val.pth')
-=======
         "X": torch.cat(X),
         "lengths": tuple(lengths),
         "y": torch.stack(y),
     }, f"{args.encoded_dir}/val.pth")
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
     
     X, lengths, y = [], [], []
     
@@ -295,15 +202,8 @@ if __name__ == "__main__":
         y.append(label)
         
     torch.save({
-<<<<<<< HEAD
-        'X': torch.cat(X),
-        'lengths': tuple(lengths),
-        'y': torch.stack(y),
-    }, f'{args.encoded_dir}/test.pth')
-=======
         "X": torch.cat(X),
         "lengths": tuple(lengths),
         "y": torch.stack(y),
     }, f"{args.encoded_dir}/test.pth")
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
     

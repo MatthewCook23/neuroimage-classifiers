@@ -55,24 +55,16 @@ if __name__=="__main__":
     print(device)
     model.to(device)
         
-<<<<<<< HEAD
-    assert args.criterion in ["ERM", "L1", "L2"]
-=======
     assert args.criterion in ["ERM", "L1", "L2", "GuidedL1"]
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
     if args.criterion == "ERM":
         criterion = losses.ERMLoss(criterion=torch.nn.BCEWithLogitsLoss())
     elif args.criterion == "L1":
         criterion = losses.L1Loss(alpha=args.alpha, criterion=torch.nn.BCEWithLogitsLoss())
     elif args.criterion == "L2":
         criterion = losses.L2Loss(alpha=args.alpha, criterion=torch.nn.BCEWithLogitsLoss())
-<<<<<<< HEAD
-    
-=======
     elif args.criterion == "GuidedL1":
         criterion = losses.GuidedAttentionL1Loss(alpha=args.alpha, beta=1.0, criterion=torch.nn.BCEWithLogitsLoss())
 
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
     optimizer = torch.optim.SGD(model.parameters(), lr=args.lr, weight_decay=args.weight_decay, momentum=0.9)
     
     columns = ["epoch", "test_auroc", "test_auprc", "test_bal_acc", "test_loss", "test_nll", "train_auroc", "train_auprc", "train_bal_acc", "train_loss", "train_nll", "val_auroc", "val_auprc", "val_bal_acc", "val_loss", "val_nll"]
@@ -92,10 +84,6 @@ if __name__=="__main__":
         
         model_history_df.to_csv(f"{args.experiments_dir}/{args.model_name}.csv")
     
-<<<<<<< HEAD
-        if args.save and epoch == model_history_df.val_auroc.idxmax():
-=======
         val_auroc_series = model_history_df[model_history_df.train_auroc > model_history_df.val_auroc].val_auroc
         if args.save and epoch == (val_auroc_series.idxmax() if not val_auroc_series.empty else None):
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
             torch.save(model.state_dict(), f"{args.experiments_dir}/{args.model_name}.pt")

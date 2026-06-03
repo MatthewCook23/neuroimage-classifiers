@@ -78,11 +78,7 @@ class InstanceConv1d(torch.nn.Module):
         kernel_size: int = 3
     ):
         super().__init__()
-<<<<<<< HEAD
-        self.conv = torch.nn.Conv1d(in_channels=in_features, out_channels=in_features, kernel_size=kernel_size, groups=in_features, padding='same')
-=======
         self.conv = torch.nn.Conv1d(in_channels=in_features, out_channels=in_features, kernel_size=kernel_size, groups=in_features, padding="same")
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
         
     def forward(
         self, 
@@ -143,16 +139,10 @@ class TransformerLayer(torch.nn.Module):
         x: torch.Tensor, 
         lengths: Tuple[int, ...],
     ) -> Tuple[torch.Tensor, Optional[torch.Tensor]]:
-<<<<<<< HEAD
-        out, attn_weights = zip(*[
-            self.attn(x_i, x_i, x_i) 
-            for x_i in torch.split(self.norm(x), lengths)
-=======
         norm_x = self.norm(x)
         out, attn_weights = zip(*[
             self.attn(x_i, x_i, x_i, need_weights=True, average_attn_weights=False) 
             for x_i in torch.split(norm_x, lengths)
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
         ])
         out = x + torch.cat(out)
         return out, attn_weights
@@ -168,10 +158,7 @@ class TransMIL(torch.nn.Module):
         self.layer1 = TransformerLayer(in_features=in_features, num_heads=num_heads)
         self.pos_layer = PPEG(in_features=in_features)        
         self.layer2 = TransformerLayer(in_features=in_features, num_heads=num_heads)
-<<<<<<< HEAD
-=======
         #self.norm = torch.nn.LayerNorm(normalized_shape=in_features)
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
 
     def forward(
         self, 
@@ -191,13 +178,10 @@ class TransMIL(torch.nn.Module):
         # Second transformer layer
         out, attn_weights = self.layer2(out, lengths)
         # Get class token
-<<<<<<< HEAD
-=======
         #out = torch.stack([
         #    self.norm(out_i[0,:]) 
         #    for out_i in torch.split(out, lengths)
         #])
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
         out = torch.stack([
             out_i[0,:] 
             for out_i in torch.split(out, lengths)
@@ -205,18 +189,11 @@ class TransMIL(torch.nn.Module):
         # Get attention weights from class token
         # Remove attention weight for class token
         attn_weights = torch.cat([
-<<<<<<< HEAD
-            attn_weights_i[0,1:] 
-            for attn_weights_i in attn_weights
-        ])
-        return out, attn_weights
-=======
             attn_weights_i[:,0,1:].T
             for attn_weights_i in attn_weights
         ])
         return out, attn_weights
         #return out, torch.mean(attn_weights, dim=1, keepdim=True)
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
     
 class Sm(torch.nn.Module):
     def __init__(
@@ -421,9 +398,6 @@ class SmAP(torch.nn.Module):
             for out_i in torch.split(out, lengths)
         ])
         return out, attn_weights
-<<<<<<< HEAD
-    
-=======
         
 class SmTransformerLayer(torch.nn.Module):
     def __init__(
@@ -487,4 +461,3 @@ class SmTAP(torch.nn.Module):
         ])
         return out, attn_weights
         
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df

@@ -8,10 +8,7 @@ import ants
 # Importing our custom module(s)
 import ct
 
-<<<<<<< HEAD
-=======
 # python ../src/preprocess_oasis-3_ct.py --nifti_dir='/cluster/tufts/hugheslab/datasets/OASIS-3_CT' --numpy_dir='/cluster/tufts/hugheslab/datasets/OASIS-3_CT_numpy' --start=0 --stop=662
->>>>>>> 5664431e7c63b994bac7fcc48c9b36dc22cb27df
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="main.py")
     parser.add_argument("--nifti_dir", help="Directory to nifti dataset", type=str)
