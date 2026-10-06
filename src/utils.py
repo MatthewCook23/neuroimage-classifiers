@@ -16,9 +16,16 @@ def log_normal_pdf(x, mu=0.0, sigma=1.0):
     quad_term = -0.5 * ((x - mu) / sigma) ** 2
     return log_norm_const + quad_term
 
-def read_npz(path, key='arr_0', dtype=torch.float32):
+#NOTE Modality is either 'T1' or 'T2' and assumes they are stacked along the first
+#     dimension as is done in the preprocessing file
+def read_npz(path, key='arr_0', dtype=torch.float32, modality='all', scanSkip = 1):
     data = np.load(path)
-    return torch.as_tensor(data[key], dtype=dtype)
+    if modality == 'T1':
+        return torch.as_tensor((data[key])[0:1,:,:,::scanSkip], dtype=dtype)
+    elif modality == 'T2':
+        return torch.as_tensor((data[key])[1:2,:,:,::scanSkip], dtype=dtype)
+    else:
+        return torch.as_tensor(data[key], dtype=dtype)
 
 def pad_image(image):
     D, C, H, W = image.shape
@@ -166,3 +173,15 @@ def evaluate(model, criterion, dataloader):
         metrics['bal_acc'] = balanced_accuracy_score(labels.numpy(), preds)
             
     return metrics
+
+
+#Encodes an image with the gradient, assumes the hugging face VIT-B/16 model
+def encode_image_with_grad(model, image):
+    
+    device = torch.device('cuda:0' if next(model.parameters()).is_cuda else 'cpu')
+    if device.type == 'cuda':
+        image = image.to(device)
+        
+    encoded_image = model(image).last_hidden_state[:, 0, :]
+       
+    return encoded_image

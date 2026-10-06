@@ -1,4 +1,5 @@
 import torch
+import utils
 # Importing our custom module(s)
 import layers
 
@@ -132,4 +133,18 @@ class OnTheDesign(torch.nn.Module):
         x = self.conv(x)
         x = self.head(x.flatten(start_dim=1, end_dim=-1))
         return x
-    
+
+class endToEndModel(torch.nn.Module):
+    def __init__(self, encoder, pooling, in_features, out_features):
+        super().__init__()
+
+        self.encoder = encoder
+        self.head = PoolClf(in_features=in_features, out_features=out_features, pooling=pooling)
+
+    def forward(self, image, lengths):
+        embeddings = torch.cat([
+                        utils.encode_image_with_grad(self.encoder, image[:,c].unsqueeze(1)) 
+                        for c in range(image.shape[1])
+                    ], dim=-1)
+        output, attn_weights = self.head(embeddings, lengths)
+        return output[:,0], attn_weights
