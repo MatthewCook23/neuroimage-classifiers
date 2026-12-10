@@ -131,14 +131,17 @@ if __name__ == '__main__':
 
     #Set up linaer probing for last N attention blocks
     #plus final layer norm
-    for param in encoderModel.parameters():
-        param.requires_grad = False
-    if args.num_layers > 0:
-        for layer in encoderModel.layers[-args.num_layers:]:
-            for param in layer.parameters():
-                param.requires_grad = True
-    for param in encoderModel.layernorm.parameters():
-        param.requires_grad = True
+    for layer in encoderModel.layers[-args.num_layers:] if args.num_layers > 0 else []:
+        linear_layers = [
+            module
+            for module in layer.modules()
+            if isinstance(module, torch.nn.Linear)
+        ]
+
+        final_linear = linear_layers[-1]
+
+        for param in final_linear.parameters():
+            param.requires_grad = True
 
     eToEModel = models.endToEndModel(encoderModel, 'Mean', in_features=768, out_features=1)
         
